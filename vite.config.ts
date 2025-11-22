@@ -15,6 +15,7 @@ export default defineConfig({
             babel: {
                 plugins: ['babel-plugin-react-compiler'],
             },
+            jsxRuntime: 'automatic',
         }),
         tailwindcss(),
         wayfinder({
@@ -23,5 +24,29 @@ export default defineConfig({
     ],
     esbuild: {
         jsx: 'automatic',
+    },
+    build: {
+        minify: 'terser',
+        sourcemap: false,
+        terserOptions: {
+            compress: {
+                drop_console: true,
+                drop_debugger: true,
+            },
+            format: {
+                comments: false,
+            },
+        },
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    react: ['react', 'react-dom'],
+                    vendor: ['axios'],
+                },
+            },
+        },
+    },
+    define: {
+        'process.env.NODE_ENV': '"production"',
     },
 });
